@@ -374,8 +374,9 @@ a {
 
 .nav-bar {
   top: 0px;
-  width: 42em;
+  max-width: 42em;
   padding-top: var(--cam-space-4);
+  padding-inline: calc(var(--cam-space-4) - 0.5rem);
   -moz-box-align: center;
   align-items: center;
   -moz-box-pack: justify;
@@ -545,33 +546,223 @@ a {
 
 /* blog */
 
+.blog-title {
+  color: var(--cam-colors-white-500);
+  font-size: var(--cam-fontSizes-lg);
+  line-height: 1.2;
+  margin-bottom: var(--cam-space-10);
+}
+
 ul.posts {
-  list-style-type: none;
-  margin-bottom: 2em;
+  list-style: none;
 }
 
 ul.posts li {
-  line-height: 1.75em;
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
-ul.posts span {
-  color: #aaa;
-  font-family: Monaco, "Courier New", monospace;
+@media screen and (min-width: 480px) {
+  ul.posts li {
+    grid-template-columns: 7.5rem 1fr;
+    align-items: baseline;
+  }
 }
 
 ul.posts a {
   color: var(--cam-colors-white-500);
 }
 
-#post > h1 {
-  margin-bottom: 1em;
-  font-weight: 400;
-  font-size: var(--cam-fontSizes-lg);
+ul.posts time,
+.post-header time {
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--blog-font-mono);
+  font-size: 13px;
 }
 
-#post > .meta {
+/* blog post */
+
+:root {
+  --blog-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+  --blog-text: rgba(255, 255, 255, 0.76);
+  --blog-line: rgba(255, 255, 255, 0.14);
+  --blog-surface: #0e0e0e;
+}
+
+.post-header {
+  margin-bottom: var(--cam-space-10);
+}
+
+.post-header h1 {
+  color: var(--cam-colors-white-500);
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin-top: 0.5rem;
+  text-wrap: balance;
+}
+
+.post-body {
+  color: var(--blog-text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.post-body > * + *,
+.post-body li > * + * {
+  margin-top: 1.25em;
+}
+
+.post-body h2,
+.post-body h3 {
+  color: var(--cam-colors-white-500);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.post-body h2 {
+  font-size: 19px;
+}
+
+.post-body h3 {
+  font-size: 16px;
+}
+
+.post-body > * + h2 {
+  margin-top: 2.5em;
+}
+
+.post-body > * + h3 {
+  margin-top: 2em;
+}
+
+.post-body > h2 + *,
+.post-body > h3 + * {
+  margin-top: 0.75em;
+}
+
+.post-body strong {
+  color: var(--cam-colors-white-500);
+  font-weight: 600;
+}
+
+.post-body a {
+  color: var(--cam-colors-white-500);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 0.2em;
+}
+
+.post-body a:hover {
+  text-decoration-color: currentColor;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.75em;
+}
+
+.post-body li + li {
+  margin-top: 0.5em;
+}
+
+.post-body li::marker {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.post-body li > ul,
+.post-body li > ol {
+  margin-top: 0.5em;
+}
+
+.post-body blockquote {
+  border-left: 1px solid var(--blog-line);
+  padding-left: 1.25em;
   color: var(--cam-colors-whiteAlpha-700);
-  background: var(--cam-colors-black-500);
-  font-size: var(--cam-fontSizes-md);
-  margin-bottom: 1em;
+}
+
+.post-body hr {
+  border-top: 1px solid var(--blog-line);
+  margin-block: 2.5em;
+}
+
+.post-body img {
+  border-radius: 4px;
+}
+
+.post-body table {
+  display: block;
+  overflow-x: auto;
+  font-size: 14px;
+}
+
+.post-body th,
+.post-body td {
+  border-bottom: 1px solid var(--blog-line);
+  padding: 0.5em 1.5em 0.5em 0;
+  text-align: left;
+}
+
+.post-body th {
+  color: var(--cam-colors-white-500);
+  font-weight: 600;
+}
+
+/* code */
+
+.post-body code {
+  font-family: var(--blog-font-mono);
+  font-size: 0.875em;
+}
+
+.post-body :not(pre) > code {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  padding: 0.15em 0.35em;
+}
+
+.post-body pre {
+  background: var(--blog-surface);
+  border: 1px solid var(--blog-line);
+  border-radius: 4px;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: auto;
+  padding: 0.9em 1.1em;
+  tab-size: 4;
+}
+
+/* code inside a step uses the full column width, so commands fit */
+.post-body > ol > li > .highlighter-rouge,
+.post-body > ul > li > .highlighter-rouge {
+  margin-top: 0.75em;
+  margin-left: -1.75em;
+}
+
+.post-body li:has(> .highlighter-rouge) + li {
+  margin-top: 1.5em;
+}
+
+/* syntax highlighting: brightness only, no hues */
+
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cp,
+.highlight .cs {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.highlight .k,
+.highlight .kd,
+.highlight .kn,
+.highlight .kr,
+.highlight .kt,
+.highlight .nb,
+.highlight .nc,
+.highlight .nf,
+.highlight .nt {
+  color: var(--cam-colors-white-500);
 }
